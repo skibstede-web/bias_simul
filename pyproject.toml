@@ -1,0 +1,48 @@
+[project]
+name = "bias-simul"
+version = "0.1.0"
+description = "Analytical probability engine for NIR diversion-decision risk from bias and prediction error."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ipywidgets>=8.1.8",
+    "jupyterlab>=4.6.1",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.12",
+]
+
+[project.scripts]
+bias-simul = "bias_simul.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "nbclient>=0.11.0",
+    "nbformat>=5.10.4",
+    "pandas-stubs>=2.2",
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "ipywidgets.*"
+ignore_missing_imports = true
